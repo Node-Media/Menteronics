@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Quicksand } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const quicksand = Quicksand({
@@ -45,6 +46,11 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${quicksand.variable} font-sans antialiased`}>
         {children}
+        <Script
+          src="http://localhost:8787/script/mw_LubeTsFoUDZ5irFms5QgaWtuTqe5wgsR/script.js"
+          data-api-key="mw_LubeTsFoUDZ5irFms5QgaWtuTqe5wgsR"
+          data-base-url="http://localhost:8787"
+        />
       </body>
     </html>
   );

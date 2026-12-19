@@ -2,8 +2,9 @@
 
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import React, { useRef, useEffect, useState } from 'react';
-import { ArrowRight, Code, Zap, Users, Star, CheckCircle, Globe, Smartphone, Database, Menu, X } from 'lucide-react';
+import { ArrowRight, Star, CheckCircle, Menu, X } from 'lucide-react';
 import Image from 'next/image';
+import StackSection from './StackSection';
 
 const NAV_ITEMS = [
   { label: 'Learn', href: 'https://learn.menteronics.tech', external: true },
@@ -17,6 +18,33 @@ const TRUST_ITEMS = [
   { value: '100%', label: 'Internship Guranteed' },
   { value: 'Live', label: 'Mentorship' },
   { value: '500+', label: 'Projects Built' },
+];
+
+const FEATURES = [
+  {
+    title: 'Modern Frameworks',
+    description: 'Learn React, Next.js, Vue, and Angular with hands-on projects'
+  },
+  {
+    title: 'Responsive Design',
+    description: 'Master mobile-first design and create stunning user experiences'
+  },
+  {
+    title: 'Backend Development',
+    description: 'Build robust APIs with Node.js, Python, and modern databases'
+  },
+  {
+    title: 'Full-Stack Projects',
+    description: 'Deploy real applications and build an impressive portfolio'
+  },
+  {
+    title: 'System Design',
+    description: 'Learn to design scalable applications, APIs, and architecture for real-world products'
+  },
+  {
+    title: 'Industry Mentorship',
+    description: 'Get guidance from experienced developers working at top companies'
+  }
 ];
 
 export default function Home() {
@@ -83,7 +111,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div ref={containerRef} className="min-h-screen overflow-hidden">
+    <div ref={containerRef} className="min-h-screen overflow-x-clip">
       {/* Navigation */}
       <motion.nav 
         className={`fixed top-0 w-full z-50 backdrop-blur-md transition-all duration-600 ${
@@ -333,7 +361,7 @@ export default function Home() {
       </motion.section>
 
       {/* Features Section */}
-      <FeaturesSection isBlackTheme={isBlackTheme} />
+      <StackSection id="courses" steps={FEATURES} isBlackTheme={isBlackTheme} />
 
       {/* About Section */}
       <AboutSection isBlackTheme={isBlackTheme} />
@@ -352,102 +380,6 @@ export default function Home() {
     </div>
   );
   }
-
-function FeaturesSection({ isBlackTheme }: { isBlackTheme: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true });
-
-  const features = [
-    {
-      icon: <Code className="w-8 h-8" />,
-      title: 'Modern Frameworks',
-      description: 'Learn React, Next.js, Vue, and Angular with hands-on projects'
-    },
-    {
-      icon: <Smartphone className="w-8 h-8" />,
-      title: 'Responsive Design',
-      description: 'Master mobile-first design and create stunning user experiences'
-    },
-    {
-      icon: <Database className="w-8 h-8" />,
-      title: 'Backend Development',
-      description: 'Build robust APIs with Node.js, Python, and modern databases'
-    },
-    {
-      icon: <Globe className="w-8 h-8" />,
-      title: 'Full-Stack Projects',
-      description: 'Deploy real applications and build an impressive portfolio'
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: 'System Design',
-      description: 'Learn to design scalable applications, APIs, and architecture for real-world products'
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: 'Industry Mentorship',
-      description: 'Get guidance from experienced developers working at top companies'
-    }
-  ];
-
-  return (
-    <motion.section 
-      ref={ref}
-      id="courses"
-      className="py-20"
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-      transition={{ duration: 1 }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 1 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-black mb-6">
-            Everything You Need to <span className="text-gradient">Succeed</span>
-          </h2>
-          <p className={`text-xl max-w-3xl mx-auto transition-colors duration-600 ${
-            isBlackTheme ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-            Our comprehensive curriculum covers everything from basics to advanced concepts,
-            ensuring you&apos;re ready for any development challenge.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              className={`group p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/10 ${
-                isBlackTheme 
-                  ? 'border-white/10 bg-gray-900/25 hover:border-accent/50' 
-                  : 'border-black/10 bg-white hover:border-accent/50'
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ y: -5 }}
-            >
-              <motion.div 
-                className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform duration-300"
-                whileHover={{ rotate: 5 }}
-              >
-                {feature.icon}
-              </motion.div>
-              <h3 className="text-xl font-bold mb-4">{feature.title}</h3>
-              <p className={`leading-relaxed transition-colors duration-600 ${
-                isBlackTheme ? 'text-gray-300' : 'text-gray-600'
-              }`}>{feature.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </motion.section>
-  );
-}
 
 function AboutSection({ isBlackTheme }: { isBlackTheme: boolean }) {
   const ref = useRef<HTMLElement>(null);
